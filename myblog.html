@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Watchers and The Eucharist</title>
+    <!-- Blog style: lightened blue‑grey background, darkened orange text.
+         Center‑justified paragraphs, tasteful, raw content. -->
+    <style>
+        /* ---------- RESET ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ---------- COLOR VARIABLES – LIGHTER BACKGROUND, DARKER TEXT ---------- */
+        :root {
+            --bg-light: #d1dfe6;        /* lighter blue‑grey, airy */
+            --bg-soft: #c2d2db;         /* subtle variation */
+            --text-dark-orange: #964b1e; /* deeper, darker orange – burlap, rust */
+            --text-richer: #7a3e1c;      /* almost sepia, for depth */
+            --accent-soft: #ac6b4b;      /* muted terracotta */
+            --border-faint: rgba(150, 75, 30, 0.3); /* dark orange in low opacity */
+
+            --font-serif: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            font-size: 112.5%; /* 18px base – gives presence to text */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light); /* light blue‑grey */
+            color: var(--text-dark-orange);    /* darkened orange */
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            font-weight: 400;
+            font-size: 1.3rem;    /* substantial, weighty */
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            
+            /* very faint radial life */
+            background-image: radial-gradient(circle at 5% 20%, rgba(255, 255, 245, 0.3) 0%, transparent 40%);
+            min-height: 100vh;
+            padding: 2.5rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ---- main column: dignified width ---- */
+        .essay-frame {
+            max-width: 38rem;       /* intimate, monographic */
+            width: 100%;
+            margin: 1.5rem auto;
+        }
+
+        /* ---- CORE: center‑justified paragraphs + last line centered ---- */
+        p, li, blockquote p, figcaption, .verse-line {
+            text-align: justify;
+            text-justify: inter-word;
+            text-align-last: center;    /* center‑justified: last line centred */
+            margin-bottom: 1.8rem;
+            color: inherit;
+        }
+
+        /* ---- headings: left aligned, dark orange, subtle gravity ---- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            color: var(--text-richer);   /* deeper orange */
+            text-align: left;
+            margin-top: 2.8rem;
+            margin-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border-faint);
+            padding-bottom: 0.35rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            margin-top: 0.2rem;
+            border-bottom: 2px solid rgba(150, 75, 30, 0.25);
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 550;
+            border-bottom: none;
+        }
+
+        /* ---- links: darkened orange, subtle ---- */
+        a {
+            color: var(--text-richer);
+            text-decoration: underline;
+            text-decoration-color: rgba(122, 62, 28, 0.25);
+            text-underline-offset: 0.2em;
+            text-decoration-thickness: 0.08em;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #5f301a; /* even deeper */
+            text-decoration-color: #5f301a;
+        }
+
+        /* ---- blockquote: brooding, left accent ---- */
+        blockquote {
+            margin: 2.2rem 0 2.2rem 0.5rem;
+            padding: 0.2rem 0 0.2rem 2rem;
+            font-style: italic;
+            border-left: 5px solid var(--text-dark-orange);
+            background-color: rgba(150, 75, 30, 0.04);
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* ---- small caps / solemn details ---- */
+        .small-caps {
+            font-variant: small-caps;
+            letter-spacing: 0.12em;
+            font-size: 0.9em;
+        }
+
+        /* ---- minimal header – only title (whittled down) ---- */
+        .title-header {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .doc-title {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.45em;
+            color: var(--text-richer);
+            border-bottom: none;
+            margin-bottom: 0.2rem;
+            padding-bottom: 0;
+        }
+        .doc-title a {
+            text-decoration: none;
+            color: var(--text-richer);
+            border-bottom: 1px solid rgba(150, 75, 30, 0.2);
+            padding-bottom: 5px;
+        }
+
+        /* ---- hr: darker orange ember ---- */
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-dark-orange), transparent);
+            opacity: 0.28;
+            margin: 3rem 0;
+        }
+
+        /* ---- lists – keep justified & centered last line ---- */
+        ul, ol {
+            margin: 1.5rem 0 1.8rem 1.8rem;
+        }
+        li {
+            text-align: justify;
+            text-align-last: center;
+            margin-bottom: 0.6rem;
+            padding-left: 0.3rem;
+        }
+
+        /* ---- code / subtle inline (minimal use) ---- */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: rgba(150, 75, 30, 0.07);
+            padding: 0.15rem 0.45rem;
+            border-radius: 5px;
+            color: var(--text-richer);
+        }
+
+        /* ---- footer – extremely restrained ---- */
+        .colophon {
+            margin-top: 4.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--text-dark-orange);
+            border-top: 1px solid rgba(150, 75, 30, 0.2);
+            padding-top: 1.8rem;
+            opacity: 0.8;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* ---- responsiveness ---- */
+        @media (max-width: 550px) {
+            body {
+                font-size: 1.15rem;
+                padding: 1.5rem 1rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            .essay-frame {
+                max-width: 100%;
+            }
+        }
+
+        /* ---- utility: no filler, only the text ---- */
+        .essay-body p {
+            orphans: 3;
+            widows: 3;
+        }
+    </style>
+
+    <!-- fonts: Cormorant Garamond, Inter, JetBrains Mono optional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="essay-frame">
+        <!-- header: almost silent, just a tone -->
+        <header class="title-header">
+            <div class="doc-title">
+                <a href="#">THE WATCHERS · THE EUCHARIST</a>
+            </div>
+            <!-- no meta, no date – only the threshold -->
+        </header>
+
+        <!-- THE CONTENT: exactly as given, no filler, no extra commentary -->
+        <main class="essay-body">
+            <h1>The Watchers and The Eucharist</h1>
+
+            <p>Sometimes I wonder if it wasn't just that the dead needed fed so they sent a brochure to the Illustrious Hall of Souls advertising how great Earth is and what a great time you'll have at the carnivals and the circuses and how you'll be free and happy and healthy to roam in nature and experience the marvels of technology and modern life.</p>
+
+            <p>But the dead needed fed and there really was no world. There hadn't been a world for some time, its resources absorbed and squandered, discarded by the self-absorbed and fanatically distracted bored, the festering feudal lords and the hoards spawned of the putrecent deific near-ejaculation. Perhaps there never was a world, only a word, the fantasy world these poor lost naive desperate souls will soon endure projected into the void, the vacuum, the vacant mirrored halls of The Watchers.</p>
+
+            <p>For a while the fantasy persists but the dead still insist: The dead must be fed. So they don masquerade faces, feces, and forms but the form must distort and contort to conform to the husk beneath the falling corn. The wayward soul will have whatever a wayward soul will crave—a parent, a pet, a lover, a slave, a hobby, another close shave anything to keep it involved and enveloped, entwined in the fantasy it projects and protects so death can install the infected system and instill the defects in this system few will reject while enthralling the peregrin spirit and distilling the acquiesent spirit extracting the embodiment taxes it collects.</p>
+
+            <p>Anything to take the soul away from her source—a pill, a potion, a syringe, a concoction, an unction, a religion, some penetration sans lubrication, a spell you must rehearse, torture thoroughly endorsed, exposure, enclosure and encapsulation, the endless delays in the relentlessly quickening days and a cold motionless friction provoking this fiction we must crave. Invoking but never quite inciting insight, rituals, rites, rights, or riots, or any actual communion because life is death's slave.</p>
+
+            <p>On the bus, commuting, a bottle in your hand and a battle in what's left of your brain and the endless refrain of lost days that bleed you into oblivion while the procession precedes with pilfering the proceeds—the process merely the progression of repetition—comes the confession: You were only ever here to feed the dead.</p>
+        </main>
+
+        <!-- no footer decoration, only a quiet line and the title echo -->
+        <footer class="colophon">
+            <span class="small-caps">watchers · eucharist</span> 
+        </footer>
+    </div>
+
+    <!-- nothing else – pure text, no filler, no dummy content -->
+</body>
+</html>
